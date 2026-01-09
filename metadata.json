@@ -1,0 +1,5 @@
+{
+  "name": "Calculatrice Simple",
+  "description": "Une calculatrice réactive et élégante avec des opérations mathématiques de base et une gestion des erreurs.",
+  "requestFramePermissions": []
+}
