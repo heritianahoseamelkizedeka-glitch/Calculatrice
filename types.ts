@@ -6,6 +6,11 @@ export enum CalculatorActionType {
   DELETE_DIGIT = 'DELETE_DIGIT',
   EVALUATE = 'EVALUATE',
   CLEAR_HISTORY = 'CLEAR_HISTORY',
+  PERCENTAGE = 'PERCENTAGE',
+  MEMORY_ADD = 'MEMORY_ADD',
+  MEMORY_SUBTRACT = 'MEMORY_SUBTRACT',
+  MEMORY_RECALL = 'MEMORY_RECALL',
+  MEMORY_CLEAR = 'MEMORY_CLEAR',
 }
 
 export interface HistoryItem {
@@ -20,6 +25,7 @@ export interface CalculatorState {
   overwrite?: boolean;
   history: HistoryItem[];
   error?: string | null;
+  memory: number;
 }
 
 export type CalculatorAction =
@@ -29,4 +35,9 @@ export type CalculatorAction =
   | { type: CalculatorActionType.CLEAR }
   | { type: CalculatorActionType.DELETE_DIGIT }
   | { type: CalculatorActionType.EVALUATE }
-  | { type: CalculatorActionType.CLEAR_HISTORY };
+  | { type: CalculatorActionType.CLEAR_HISTORY }
+  | { type: CalculatorActionType.PERCENTAGE }
+  | { type: CalculatorActionType.MEMORY_ADD }
+  | { type: CalculatorActionType.MEMORY_SUBTRACT }
+  | { type: CalculatorActionType.MEMORY_RECALL }
+  | { type: CalculatorActionType.MEMORY_CLEAR };

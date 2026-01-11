@@ -66,6 +66,13 @@ const performScientificOp = (operation: string, currentOperand: string | null): 
   return Number(result.toPrecision(15)).toString();
 }
 
+// Helper pour récupérer la valeur affichée actuelle pour les opérations mémoire
+const getCurrentValue = (state: CalculatorState): number => {
+  if (state.currentOperand) return parseFloat(state.currentOperand);
+  if (state.previousOperand) return parseFloat(state.previousOperand);
+  return 0;
+};
+
 export const calculatorReducer = (state: CalculatorState, action: CalculatorAction): CalculatorState => {
   switch (action.type) {
     case CalculatorActionType.ADD_DIGIT:
@@ -79,6 +86,9 @@ export const calculatorReducer = (state: CalculatorState, action: CalculatorActi
         };
       }
       if (action.payload.digit === '0' && state.currentOperand === '0') {
+        return state;
+      }
+      if (action.payload.digit === '00' && state.currentOperand === '0') {
         return state;
       }
       if (action.payload.digit === '.' && state.currentOperand?.includes('.')) {
@@ -160,6 +170,43 @@ export const calculatorReducer = (state: CalculatorState, action: CalculatorActi
       return {
         ...state,
         currentOperand: sciResult as string,
+        overwrite: true,
+      };
+
+    case CalculatorActionType.PERCENTAGE:
+      if (state.currentOperand == null) return state;
+      const current = parseFloat(state.currentOperand);
+      if (isNaN(current)) return state;
+      
+      const percentValue = (current / 100).toString();
+      
+      return {
+        ...state,
+        currentOperand: percentValue,
+        overwrite: true, // Le résultat est prêt à être utilisé ou écrasé
+      };
+
+    case CalculatorActionType.MEMORY_CLEAR:
+      return { ...state, memory: 0 };
+
+    case CalculatorActionType.MEMORY_RECALL:
+      return {
+        ...state,
+        currentOperand: state.memory.toString(),
+        overwrite: true,
+      };
+
+    case CalculatorActionType.MEMORY_ADD:
+      return {
+        ...state,
+        memory: state.memory + getCurrentValue(state),
+        overwrite: true, // On considère que l'action termine l'entrée courante
+      };
+
+    case CalculatorActionType.MEMORY_SUBTRACT:
+      return {
+        ...state,
+        memory: state.memory - getCurrentValue(state),
         overwrite: true,
       };
 
